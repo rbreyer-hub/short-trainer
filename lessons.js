@@ -328,10 +328,98 @@ window.LESSONS = [
 </dl></div>
 
 <div class="callout red"><b>Don't fight the tape.</b> If SPY breaks out on a macro headline (CPI, the Fed), even weak stocks get lifted. Cut size or step aside until the market stalls. The simulator includes a "market rip" scenario to teach exactly this.</div>`
+},
+{
+  id: 'scalp101',
+  title: 'Scalping 101',
+  body: `
+<h2>Scalping 101</h2>
+<p><b>Scalping</b> means taking many small, fast trades, long or short. Each one aims for a few cents to a few tenths of a dollar per share, and you hold for seconds to a few minutes. You profit by repeating a small edge many times while keeping every loss small.</p>
+<div class="callout red"><b>Costs matter most here.</b> On a 10¢ target, a 1¢ spread, 1¢ of slippage and ~0.7¢ of round-trip fees eat about 27% of the win. Many scalpers who are profitable before costs lose money after them.</div>
+<h3>What you need</h3>
+<ul>
+  <li><b>A direct-access broker</b> with fast fills, hotkeys, and Level 2 data.</li>
+  <li><b>Level 2:</b> the bids and offers waiting at each price. Big size at round numbers ($50.00, $50.50) acts as a wall.</li>
+  <li><b>Time &amp; sales (the tape):</b> every trade as it prints. Green prints at the ask mean buyers are lifting offers. Red prints at the bid mean sellers are hitting bids.</li>
+  <li><b>Charts:</b> 10-second or 1-minute candles, with VWAP, the 9 EMA, the opening range, and prior-day high/low.</li>
+</ul>
+<h3>What to trade</h3>
+<p>Only <b>liquid stocks with a 1¢ spread and heavy volume</b>, ideally "in play" today on news with relative volume (RVOL) above 2. A 5¢ spread on a 10¢ target means you start every trade a long way behind.</p>
+<h3>When to trade</h3>
+<table class="mini">
+<tr><td><b>9:30–9:35</b></td><td>The opening range forms. Watch, and mark the high and low.</td></tr>
+<tr><td><b>9:35–10:30</b></td><td>The best window, with volume, trend and follow-through.</td></tr>
+<tr><td><b>10:30–2:00</b></td><td>Volume fades and chop sets in. Many scalpers stop here.</td></tr>
+<tr><td><b>3:00–4:00</b></td><td>Volume returns into the close.</td></tr>
+</table>
+<div class="callout green">Practice in the <b>Scalp Lab</b> tab. It uses 10-second bars, realistic costs, Level 2 and the tape, and it journals every trade automatically.</div>`
+},
+{
+  id: 'scalpsetups',
+  title: 'Scalping setups',
+  body: `
+<h2>Scalping setups</h2>
+<p>Every setup has the same shape: <b>a clear level, a trigger, and a stop just past the level</b>, where you know you're wrong.</p>
+<div class="setup-box"><b>1. VWAP bounce / reject</b><dl>
+<dt>Context</dt><dd>A trending stock pulls back to VWAP.</dd>
+<dt>Entry</dt><dd>VWAP holds and the tape turns green (for longs). Mirror it for shorts in a downtrend.</dd>
+<dt>Stop</dt><dd>A few cents through VWAP.</dd></dl></div>
+<div class="setup-box"><b>2. Opening range breakout (ORB)</b><dl>
+<dt>Context</dt><dd>Mark the high and low of the first 5 minutes.</dd>
+<dt>Entry</dt><dd>A break of the range on rising volume.</dd>
+<dt>Stop</dt><dd>Back inside the range. If it doesn't follow through within a minute, get out.</dd></dl></div>
+<div class="setup-box"><b>3. 9 EMA pullback</b><dl>
+<dt>Context</dt><dd>A strong trend on the 1-minute chart.</dd>
+<dt>Entry</dt><dd>The first pullback to the 9 EMA on lighter volume, then a bounce candle.</dd>
+<dt>Stop</dt><dd>Below the pullback low.</dd></dl></div>
+<div class="setup-box"><b>4. Level break (Level 2 / tape)</b><dl>
+<dt>Context</dt><dd>A big offer sits at a round number, for example 15,000 shares at $50.00.</dd>
+<dt>Entry</dt><dd>The tape shows buyers eating the offer until it clears.</dd>
+<dt>Stop</dt><dd>Back below the level. A broken wall should hold as support.</dd></dl></div>
+<div class="setup-box"><b>5. Failed breakout fade</b><dl>
+<dt>Context</dt><dd>Price breaks a level (OR high, PDH) but can't hold it.</dd>
+<dt>Entry</dt><dd>Short when it falls back inside. Trapped buyers become sellers.</dd>
+<dt>Stop</dt><dd>Above the failed high.</dd></dl></div>
+<div class="callout"><b>Trade with VWAP.</b> Go long above it and short below it, unless the setup is a clean reclaim or rejection. The Scalp Lab journal splits your results into "with VWAP" and "against VWAP" so you can see the difference in your own numbers.</div>`
+},
+{
+  id: 'scalprisk',
+  title: 'Scalping risk & practice plan',
+  body: `
+<h2>Scalping risk &amp; practice plan</h2>
+<h3>Size from the stop</h3>
+<div class="callout"><b>shares = dollars at risk ÷ stop distance</b><br>$30,000 × 0.5% = $150 risk. A 10¢ stop + ~2¢ costs = 12¢. $150 ÷ $0.12 ≈ <b>1,250 shares</b>.</div>
+<h3>Rules that keep you alive</h3>
+<ul>
+  <li><b>Risk 0.25–0.5% per trade.</b> Scalpers take many trades, so per-trade risk must be small.</li>
+  <li><b>Daily max loss = 2–3R.</b> Hit it and you're done for the day. The Scalp Lab enforces this with a lockout.</li>
+  <li><b>No adding to losers.</b> One entry per scalp.</li>
+  <li><b>The 60-second rule.</b> If a trade hasn't moved your way within about a minute, scratch it.</li>
+  <li><b>Scale out.</b> Take half at target 1, move the stop to breakeven, and let the runner try for 2×.</li>
+</ul>
+<h3>Expectancy decides everything</h3>
+<p><b>Expectancy = (win% × avg win) − (loss% × avg loss)</b>, measured in R after costs. A 55% win rate at +1R / −1R is +0.10R per trade. Over 100 trades at $150 risk, that's about +$1,500. Slippage can erase it.</p>
+<h3>Practice plan</h3>
+<ol>
+  <li><b>Weeks 1–2: watch.</b> Play Scalp Lab days without trading. Call out the setup before it triggers.</li>
+  <li><b>Weeks 3–8: sim 100+ trades.</b> Use only 1–2 setups. Tag every trade honestly.</li>
+  <li><b>Review weekly.</b> Use the by-setup table. Cut what loses and focus on what works.</li>
+  <li><b>Go live only after</b> 100+ trades with positive expectancy and a profit factor of at least 1.2, and start at <b>¼ size</b>.</li>
+</ol>
+<div class="callout red">Even after all of this, live trading feels different from a simulator: fear, real slippage, and partial fills. Start small, keep journaling, and expect live results to be worse than your sim results.</div>`
 }
 ];
 
 window.QUIZ = [
+  { q: 'Scalping a 10¢ target with a 1¢ spread, 1¢ slippage, and ~0.7¢ fees round trip. Roughly how much of the win do costs eat?',
+    opts: ['About 3%', 'About 10%', 'About 27%', 'Nothing; costs only matter for swing trades'], a: 2,
+    why: '1 + 1 + 0.7 = 2.7¢ of a 10¢ target ≈ 27%. Costs matter most for scalping, so trade liquid 1¢-spread stocks and avoid overtrading.' },
+  { q: 'You scalp long. 60 seconds later the trade is flat and not moving. Best action?',
+    opts: ['Add more shares to lower your average', 'Widen the stop to give it room', 'Scratch it (exit near breakeven)', 'Hold until lunch'], a: 2,
+    why: 'Good scalps tend to work right away. A stalled scalp ties up your attention and risk. Scratch it and wait for the next setup.' },
+  { q: '$30,000 account, 0.5% risk, 10¢ stop plus ~2¢ costs. About how many shares?',
+    opts: ['150', '1,250', '3,000', '15,000'], a: 1,
+    why: '$150 risk ÷ $0.12 per share ≈ 1,250 shares.' },
   { q: 'You short 2,000 shares at $3.00 and cover at $2.70. Ignoring fees, what is your P&L?',
     opts: ['+$600', '−$600', '+$300', '+$6,000'], a: 0,
     why: '($3.00 − $2.70) × 2,000 = +$600. Shorts profit when price falls.' },

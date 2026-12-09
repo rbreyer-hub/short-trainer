@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Short Side Trainer</title>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="logo">▼</span> Short Side <small>short-selling trainer · small &amp; large caps</small></div>
+  <div class="brand"><span class="logo">▼</span> Short Side <small>short-selling &amp; scalping trainer</small></div>
   <nav class="tabs" id="tabs">
     <button data-tab="learn">Learn</button>
     <button data-tab="sim">Simulator</button>
+    <button data-tab="scalp">Scalp Lab</button>
     <button data-tab="calc">Size Calc</button>
     <button data-tab="grade">Setup Grader</button>
     <button data-tab="journal">Journal</button>
@@ -92,6 +93,86 @@
         <ul class="log" id="simLog"></ul>
       </div>
       <p class="muted tiny">Keys: <kbd>Space</kbd> play/pause · <kbd>→</kbd> step · <kbd>S</kbd> short · <kbd>C</kbd> cover</p>
+    </aside>
+  </div>
+</section>
+
+<!-- SCALP -->
+<section id="tab-scalp" class="tab">
+  <div class="sim-layout">
+    <div class="sim-main">
+      <div class="card ticker-card" id="scTicker"></div>
+      <div class="card chart-card">
+        <canvas id="scChart"></canvas>
+        <div class="sim-controls">
+          <select id="scTf" title="Chart timeframe">
+            <option value="10s">10-second</option>
+            <option value="1m">1-minute</option>
+          </select>
+          <button class="btn" id="scPlay">▶ Play</button>
+          <button class="btn ghost" id="scStep">Step ⏭</button>
+          <label>Speed
+            <select id="scSpeed">
+              <option value="500">2 bars/s</option>
+              <option value="250" selected>4 bars/s</option>
+              <option value="100">10 bars/s</option>
+              <option value="50">20 bars/s</option>
+            </select>
+          </label>
+          <span class="clock" id="scClock">9:30:00</span>
+          <button class="btn ghost right" id="scReplay">↺ Replay</button>
+          <button class="btn ghost" id="scNew">New day ↻</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="journal-head">
+          <h2>Scalp journal</h2>
+          <div>
+            <button class="btn ghost sm" id="scExport">Export CSV</button>
+            <button class="btn ghost sm" id="scResetAcct">Reset account</button>
+            <button class="btn ghost sm" id="scClearJ">Clear journal</button>
+          </div>
+        </div>
+        <div id="scGate"></div>
+        <div class="two-col">
+          <div><div class="stat-grid" id="scJStats"></div><canvas id="scEquity"></canvas></div>
+          <div id="scBySetup"></div>
+        </div>
+        <div class="table-wrap" style="margin-top:12px"><table id="scJTable" class="jtable"></table></div>
+      </div>
+    </div>
+    <aside class="sim-side">
+      <div class="card"><div class="stat-grid" id="scStats"></div></div>
+      <div class="card order-card">
+        <h3>Order entry (bracket)</h3>
+        <div class="form-grid" id="scSettings">
+          <label>Risk / trade (% equity)<input type="number" id="scRiskPct" value="0.5" step="0.1" min="0.1"></label>
+          <label>Daily max loss (R)<input type="number" id="scMaxR" value="3" step="0.5" min="1"></label>
+          <label>Stop (¢)<input type="number" id="scStopC" value="10" step="1" min="1"></label>
+          <label>Target (¢)<input type="number" id="scTgtC" value="15" step="1" min="1"></label>
+          <label>Shares<input type="number" id="scQty" value="500" step="10" min="1"></label>
+          <label class="chk"><input type="checkbox" id="scAuto" checked> Auto-size from stop</label>
+          <label class="chk span2"><input type="checkbox" id="scScale" checked> Scale ½ at target, stop → BE, runner to 2× target</label>
+        </div>
+        <div class="muted tiny" id="scRR"></div>
+        <div class="row" style="margin-top:8px"><label>Setup <select id="scSetup"></select></label></div>
+        <div class="row">
+          <button class="btn cover" id="scBuy">BUY <kbd>B</kbd></button>
+          <button class="btn short" id="scShort">SHORT <kbd>S</kbd></button>
+        </div>
+        <div class="row">
+          <button class="btn ghost" id="scHalf">½ <kbd>H</kbd></button>
+          <button class="btn ghost" id="scBE">Stop→BE <kbd>E</kbd></button>
+          <button class="btn ghost" id="scFlat">Flatten <kbd>F</kbd></button>
+        </div>
+        <div class="msg" id="scMsg"></div>
+      </div>
+      <div class="card l2-card">
+        <div><h3>Level 2</h3><table id="scL2" class="l2"></table></div>
+        <div><h3>Time &amp; sales</h3><ul id="scTape" class="tape"></ul></div>
+      </div>
+      <div class="card"><h3>Log</h3><ul class="log" id="scLog"></ul></div>
+      <p class="muted tiny">Keys: <kbd>Space</kbd> play/pause · <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>6</kbd> pick setup · <kbd>B</kbd> buy · <kbd>S</kbd> short · <kbd>H</kbd> half · <kbd>E</kbd> stop to BE · <kbd>F</kbd> flatten. Fills: buy at ask, sell at bid, 1¢ spread, $0.0035/sh fees ($1 min), slippage on fast bars and stops.</p>
     </aside>
   </div>
 </section>
@@ -287,8 +368,9 @@
   </div>
 </div>
 
-<script src="lessons.js?v=2"></script>
+<script src="lessons.js?v=3"></script>
 <script src="sim.js?v=2"></script>
 <script src="app.js?v=2"></script>
+<script src="scalp.js?v=1"></script>
 </body>
 </html>
